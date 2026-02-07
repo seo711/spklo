@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sven P. - Professioneller Kloberater | Sanitärexpertise</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Work+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a4d2e;
+            --primary-light: #2d6a45;
+            --accent: #c8a882;
+            --accent-light: #e5d4bb;
+            --dark: #0f1419;
+            --light: #f8f6f1;
+            --border: #d4c5a9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            color: var(--dark);
+            background: var(--light);
+            overflow-x: hidden;
+        }
+
+        /* Header & Hero */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 2rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 60%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(5deg); }
+        }
+
+        .nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            font-weight: 900;
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero-content .subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            font-weight: 300;
+            animation: slideInLeft 0.8s ease-out 0.2s both;
+        }
+
+        .hero-image {
+            position: relative;
+            animation: slideInRight 0.8s ease-out 0.4s both;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero-image::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            right: 20px;
+            bottom: 20px;
+            background: var(--accent);
+            z-index: -1;
+            border-radius: 8px;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--dark);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(200, 168, 130, 0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(200, 168, 130, 0.6);
+            background: var(--accent-light);
+        }
+
+        /* USP Section */
+        .usp-section {
+            max-width: 1200px;
+            margin: 5rem auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            font-weight: 900;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 4rem;
+            font-weight: 300;
+        }
+
+        .usp-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+        }
+
+        .usp-card {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+        }
+
+        .usp-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+
+        .usp-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+            border-color: var(--accent-light);
+        }
+
+        .usp-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .usp-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .usp-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .usp-card p {
+            line-height: 1.8;
+            color: #555;
+            font-size: 1.05rem;
+        }
+
+        /* Contact Form */
+        .contact-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 5rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="1" fill="white" opacity="0.1"/></svg>');
+            background-size: 50px 50px;
+        }
+
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-section .section-title {
+            color: white;
+        }
+
+        .contact-section .section-subtitle {
+            color: rgba(255,255,255,0.9);
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: 2px solid rgba(255,255,255,0.3);
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'Work Sans', sans-serif;
+            transition: all 0.3s;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255,255,255,0.6);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: rgba(255,255,255,0.15);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--accent);
+            color: var(--dark);
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Work Sans', sans-serif;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(200, 168, 130, 0.5);
+            background: var(--accent-light);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer p {
+            opacity: 0.8;
+            font-size: 0.95rem;
+        }
+
+        /* Admin Interface */
+        .admin-panel {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .admin-panel.active {
+            display: block;
+        }
+
+        .admin-container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 12px;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .admin-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--primary);
+        }
+
+        .close-admin {
+            background: var(--primary);
+            color: white;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .close-admin:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+        }
+
+        .admin-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .admin-card {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 8px;
+            border: 2px solid var(--border);
+        }
+
+        .admin-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .inquiry-item {
+            background: white;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .inquiry-item h4 {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .inquiry-item p {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .inquiry-actions {
+            margin-top: 1rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .btn-respond {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-respond:hover {
+            background: var(--primary-light);
+        }
+
+        .btn-archive {
+            background: #ccc;
+            color: var(--dark);
+        }
+
+        .btn-archive:hover {
+            background: #bbb;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .stat-box {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .stat-label {
+            color: #666;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .admin-trigger {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            z-index: 999;
+        }
+
+        .admin-trigger:hover {
+            transform: scale(1.1);
+            background: var(--primary-light);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                padding: 3rem 2rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .usp-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+
+        /* Animation on scroll */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s, transform 0.6s;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">Sven P.</div>
+            <ul class="nav-links">
+                <li><a href="#expertise">Expertise</a></li>
+                <li><a href="#kontakt">Kontakt</a></li>
+            </ul>
+        </nav>
+        <div class="hero">
+            <div class="hero-content">
+                <h1>Ihr Experte für<br>Sanitärberatung</h1>
+                <p class="subtitle">Professionelle Kloberatung für höchsten Komfort und optimale Hygiene</p>
+                <a href="#kontakt" class="cta-button">Jetzt beraten lassen</a>
+            </div>
+            <div class="hero-image">
+                <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAyAAAAMgCAIAAABUEpE/AAAa2ElEQVR4nO3dS48s513H8T6o34MXhpWxlHCJc1/AgkXCTYmdZHQ2aEiAQblLLOaFeIGUFfIJCRnBYnSQjJATEhYghQUr7IQEyZwNiQNHwUmQIGFXLMqUO91z6an+ddXzPPX5yIuWPVPzTHfV9Nf/qu6+978//q8VAAA5667r5l4DAEBTfmbuBQAAtEZgAQCECSwAgDCBBQAQJrAAAMIEFgBAmMACAAgTWAAAYQILACBMYAEAhAksAIAwgQUAECawAADCBBYAQJjAAgAIWx/yzS//1R+n1pH1zLN/NPcSAIB9tVcUJlgAAGECCwAg7N5P/udHd/qGYod4m04uLudeAgCwr4en9+dewu3udLrQBAsAIExgAQCECSwAgLCD3qahWI/+4u/nXgIAsK8qrvC+k1hgeespAGCcoioiUntOEQIAhAksAIAwgQUAECawAADCBBYAQJjAAgAIE1gAAGECCwAgTGABAIQJLACAMIEFABAmsAAAwgQWAECYwAIACBNYAABh667rIhtKbQcAoEB3Sh0TLACAMIEFABAmsAAAwgQWAECYwAIACBNYAABhAgsAIExgAQCECSwAgDCBBQAQJrAAAMIEFgBAmMACAAgTWAAAYQILACBMYAEAhAksAIAwgQUAECawAADCBBYAQJjAAgAIE1gAAGECCwAgTGABAIQJLACAMIEFABAmsAAAwgQWAECYwAIACLv34//+4ehv/vnf+bXh9r/++d8l1gMAMKdI3phgAQCECSwAgDCBBQAQJrAAAMIEFgBAmMACAAgTWAAAYQILACBMYAEAhK27rotsKLUdAIBCjM4bEywAgDCBBQAQJrAAAMIEFgBAmMACAAgTWAAAYQILACBMYAEAhAksAIAwgQUAECawAADCBBYAQJjAAgAIE1gAAGECCwAgTGABAIQJLACAMIEFABAmsAAAwgQWAECYwAIACBNYAABhAgsAIExgAQCECSwAgDCBBQAQJrAAAMIEFgBAmMACAAgTWAAAYQILACBMYAEAhAksAIAwgQUAECawAADCBBYAQJjAAgAIE1gAAGECCwAgbN11XWRDqe0AABRidN6YYAEAhAksAIAwgQUAECawAADCBBYAQJjAAgAIE1gAAGECCwAgTGABAIQJLACAMIEFABAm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AAgTWAAAYQILACBMYAEAhAksAICwddd1kQ2ltgMAK08rlGH0fmiCBQAQJrAAAMIEFgBAmMACAAgTWNTtPZ/5cH/DJz1DG4ZjeTi6oUYCCwAgTGABAIQJLACAsPWI7/nO17/U33h4en/zX/7cr/5uZlEAAHP4zte/tJU3/Y27Ro4JFgBAmMACAAgTWAAAYQILACBMYAEAhAksAIAwgQUAECawAADCBBYAQJjAomLv+cyH+xtnp+ezLgRIGo7o4RiH6ggsAIAwgQUAECawAADCBBYAQJjAAgAIE1gAAGECCwAgTGABAIQJLACAMIEFABAmsAAAwgQWAECYwKJWPukZGubznqmdwAIACBNYAABhAgsAIExgAQCECSwAgDCBBQAQJrAAAMLWXdelthXcFAD0PLlQgrvuhyZYAABhAgsAIExgAQCECSwAgDCBBQAQJrCo0ns/+5H+xtnp+bwrAY5kOLqH4x0qIrAAAMIEFgBAmMACAAgTWAAAYQILACBMYAEAhAksAIAwgQUAECawAADC7n333x7d9Xu++w8Xx1hK0MnF5dxLAAD29fD0/txLuMXP/srpnb7eBAsAIExgAQCECSwAgLAx12ANir0Y664nSqnLez/7kf7G2en5vCsBju3BxfP9jX/83F/OuxKOqr2iMMECAAgTWAAAYQILACBsfcg3u9QJADhce0VhggUAECawAADCBBYAQJjAAgAIE1gAAGECCwAgTGABAIQJLACAMIFFZXzSMyzKcKQPxz5UQWABAIQJLACAMIEFABB20Ic9w4weXDw/9xIA4GomWAAAYf8H/VGbzHhUNwIAAAAASUVORK5CYII=" alt="Sven P. - Professioneller Kloberater">
+            </div>
+        </div>
+    </header>
+
+    <!-- USP Section -->
+    <section id="expertise" class="usp-section">
+        <h2 class="section-title">Warum Sven P.?</h2>
+        <p class="section-subtitle">Drei gute Gründe für eine professionelle Beratung</p>
+        
+        <div class="usp-grid">
+            <div class="usp-card fade-in">
+                <span class="usp-icon">🎯</span>
+                <h3>Individuelle Bedarfsanalyse</h3>
+                <p>Jede Toilettensituation ist einzigartig. Mit über 10 Jahren Erfahrung analysiere ich Ihre spezifischen Bedürfnisse und entwickle maßgeschneiderte Lösungen für optimalen Komfort und Funktionalität im Sanitärbereich.</p>
+            </div>
+
+            <div class="usp-card fade-in">
+                <span class="usp-icon">💎</span>
+                <h3>Premium-Produktexpertise</h3>
+                <p>Von klassischen Keramiklösungen bis zu modernsten Smart-Toiletten – ich berate Sie herstellerunabhängig zu den besten Produkten auf dem Markt und finde die perfekte Balance zwischen Qualität, Design und Budget.</p>
+            </div>
+
+            <div class="usp-card fade-in">
+                <span class="usp-icon">🔧</span>
+                <h3>Ganzheitliche Optimierung</h3>
+                <p>Mehr als nur Produktberatung: Ich optimiere Raumkonzepte, Hygienefaktoren, Wassersparsysteme und Barrierefreiheit. Nachhaltige Lösungen, die Ihren Alltag spürbar verbessern und Kosten senken.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section id="kontakt" class="contact-section">
+        <div class="contact-container">
+            <h2 class="section-title">Kontaktieren Sie mich</h2>
+            <p class="section-subtitle">Lassen Sie uns über Ihre Sanitärprojekte sprechen</p>
+            
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="name">Name *</label>
+                    <input type="text" id="name" name="name" placeholder="Ihr vollständiger Name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">E-Mail *</label>
+                    <input type="email" id="email" name="email" placeholder="ihre.email@beispiel.de" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Telefon</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+49 123 456789">
+                </div>
+
+                <div class="form-group">
+                    <label for="project">Ihr Anliegen *</label>
+                    <textarea id="project" name="project" placeholder="Beschreiben Sie Ihr Projekt oder Ihre Fragen..." required></textarea>
+                </div>
+
+                <button type="submit" class="submit-button">Beratungstermin anfragen</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 Sven P. - Professioneller Kloberater | Alle Rechte vorbehalten</p>
+        <p style="margin-top: 0.5rem; font-size: 0.85rem;">Sanitärberatung mit Expertise und Leidenschaft</p>
+    </footer>
+
+    <!-- Admin Trigger Button -->
+    <button class="admin-trigger" onclick="toggleAdmin()" title="Admin-Bereich">⚙️</button>
+
+    <!-- Admin Panel -->
+    <div id="adminPanel" class="admin-panel">
+        <div class="admin-container">
+            <div class="admin-header">
+                <h2>Admin Dashboard</h2>
+                <button class="close-admin" onclick="toggleAdmin()">Schließen</button>
+            </div>
+
+            <div class="admin-grid">
+                <!-- Statistics -->
+                <div class="admin-card">
+                    <h3>📊 Statistiken</h3>
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <div class="stat-number" id="totalInquiries">12</div>
+                            <div class="stat-label">Anfragen gesamt</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number" id="newInquiries">3</div>
+                            <div class="stat-label">Neue Anfragen</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number" id="completedProjects">47</div>
+                            <div class="stat-label">Abgeschlossene Projekte</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number">98%</div>
+                            <div class="stat-label">Kundenzufriedenheit</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Inquiries -->
+                <div class="admin-card">
+                    <h3>📬 Aktuelle Anfragen</h3>
+                    <div id="inquiriesList">
+                        <div class="inquiry-item">
+                            <h4>Familie Müller</h4>
+                            <p><strong>E-Mail:</strong> mueller@example.com</p>
+                            <p><strong>Tel:</strong> +49 151 23456789</p>
+                            <p><strong>Anliegen:</strong> Badezimmerrenovierung mit barrierefreier Toilette</p>
+                            <p style="font-size: 0.85rem; color: #999; margin-top: 0.5rem;">Eingegangen: Heute, 14:32</p>
+                            <div class="inquiry-actions">
+                                <button class="btn-small btn-respond">Antworten</button>
+                                <button class="btn-small btn-archive">Archivieren</button>
+                            </div>
+                        </div>
+                        
+                        <div class="inquiry-item">
+                            <h4>Architekturbüro Schmidt</h4>
+                            <p><strong>E-Mail:</strong> info@schmidt-architekten.de</p>
+                            <p><strong>Tel:</strong> +49 40 98765432</p>
+                            <p><strong>Anliegen:</strong> Beratung für Hotel-Projekt, 120 Zimmer</p>
+                            <p style="font-size: 0.85rem; color: #999; margin-top: 0.5rem;">Eingegangen: Gestern, 10:15</p>
+                            <div class="inquiry-actions">
+                                <button class="btn-small btn-respond">Antworten</button>
+                                <button class="btn-small btn-archive">Archivieren</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="admin-card">
+                    <h3>⚡ Schnellaktionen</h3>
+                    <div style="display: flex; flex-direction: column; gap: 1rem;">
+                        <button class="btn-small btn-respond" style="width: 100%; padding: 1rem; font-size: 1rem;">Neue Projekt hinzufügen</button>
+                        <button class="btn-small btn-respond" style="width: 100%; padding: 1rem; font-size: 1rem;">Kalender öffnen</button>
+                        <button class="btn-small btn-respond" style="width: 100%; padding: 1rem; font-size: 1rem;">Kundendatenbank</button>
+                        <button class="btn-small btn-archive" style="width: 100%; padding: 1rem; font-size: 1rem;">Export erstellen</button>
+                    </div>
+                </div>
+
+                <!-- Content Management -->
+                <div class="admin-card">
+                    <h3>✏️ Content-Verwaltung</h3>
+                    <div style="display: flex; flex-direction: column; gap: 1rem;">
+                        <div style="background: white; padding: 1rem; border-radius: 6px;">
+                            <strong style="display: block; margin-bottom: 0.5rem;">Hauptüberschrift bearbeiten</strong>
+                            <input type="text" value="Ihr Experte für Sanitärberatung" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                        </div>
+                        <div style="background: white; padding: 1rem; border-radius: 6px;">
+                            <strong style="display: block; margin-bottom: 0.5rem;">Untertitel bearbeiten</strong>
+                            <input type="text" value="Professionelle Kloberatung für höchsten Komfort und optimale Hygiene" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                        </div>
+                        <button class="btn-small btn-respond" style="width: 100%; padding: 0.8rem;">Änderungen speichern</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                project: document.getElementById('project').value,
+                timestamp: new Date().toISOString()
+            };
+
+            // Store in localStorage (simulating backend)
+            let inquiries = JSON.parse(localStorage.getItem('inquiries') || '[]');
+            inquiries.unshift(formData);
+            localStorage.setItem('inquiries', JSON.stringify(inquiries));
+
+            // Update stats
+            let stats = JSON.parse(localStorage.getItem('stats') || '{"total": 12, "new": 3}');
+            stats.total++;
+            stats.new++;
+            localStorage.setItem('stats', JSON.stringify(stats));
+
+            // Show success message
+            alert('Vielen Dank für Ihre Anfrage! Ich melde mich zeitnah bei Ihnen.');
+            
+            // Reset form
+            this.reset();
+
+            // Update admin panel if open
+            updateAdminPanel();
+        });
+
+        // Admin panel toggle
+        function toggleAdmin() {
+            const panel = document.getElementById('adminPanel');
+            panel.classList.toggle('active');
+            
+            if (panel.classList.contains('active')) {
+                updateAdminPanel();
+            }
+        }
+
+        // Update admin panel with stored data
+        function updateAdminPanel() {
+            const inquiries = JSON.parse(localStorage.getItem('inquiries') || '[]');
+            const stats = JSON.parse(localStorage.getItem('stats') || '{"total": 12, "new": 3}');
+            
+            document.getElementById('totalInquiries').textContent = stats.total;
+            document.getElementById('newInquiries').textContent = stats.new;
+
+            const inquiriesList = document.getElementById('inquiriesList');
+            
+            if (inquiries.length > 0) {
+                inquiriesList.innerHTML = inquiries.slice(0, 5).map((inquiry, index) => `
+                    <div class="inquiry-item">
+                        <h4>${inquiry.name}</h4>
+                        <p><strong>E-Mail:</strong> ${inquiry.email}</p>
+                        ${inquiry.phone ? `<p><strong>Tel:</strong> ${inquiry.phone}</p>` : ''}
+                        <p><strong>Anliegen:</strong> ${inquiry.project}</p>
+                        <p style="font-size: 0.85rem; color: #999; margin-top: 0.5rem;">Eingegangen: ${new Date(inquiry.timestamp).toLocaleString('de-DE')}</p>
+                        <div class="inquiry-actions">
+                            <button class="btn-small btn-respond" onclick="respondToInquiry(${index})">Antworten</button>
+                            <button class="btn-small btn-archive" onclick="archiveInquiry(${index})">Archivieren</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Respond to inquiry
+        function respondToInquiry(index) {
+            const inquiries = JSON.parse(localStorage.getItem('inquiries') || '[]');
+            const inquiry = inquiries[index];
+            window.location.href = `mailto:${inquiry.email}?subject=Re: Ihre Anfrage zur Sanitärberatung&body=Sehr geehrte/r ${inquiry.name},%0D%0A%0D%0Avielen Dank für Ihre Anfrage...`;
+        }
+
+        // Archive inquiry
+        function archiveInquiry(index) {
+            let inquiries = JSON.parse(localStorage.getItem('inquiries') || '[]');
+            inquiries.splice(index, 1);
+            localStorage.setItem('inquiries', JSON.stringify(inquiries));
+            
+            let stats = JSON.parse(localStorage.getItem('stats') || '{"total": 12, "new": 3}');
+            stats.new = Math.max(0, stats.new - 1);
+            localStorage.setItem('stats', JSON.stringify(stats));
+            
+            updateAdminPanel();
+        }
+
+        // Fade-in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Load stats on page load
+        window.addEventListener('load', function() {
+            const stats = JSON.parse(localStorage.getItem('stats') || '{"total": 12, "new": 3}');
+            document.getElementById('totalInquiries').textContent = stats.total;
+            document.getElementById('newInquiries').textContent = stats.new;
+        });
+    </script>
+</body>
+</html>
